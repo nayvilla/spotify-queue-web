@@ -23,13 +23,16 @@ export interface EventsResponse {
 
 export interface HistoryItem {
   id: string;
-  room_id: string;
   track_id: string;
   track_name: string;
+  added_by_user_id: string;
+  created_at: string;
+  status: 'played';
+  added_by_name?: string;
   track_artists?: string;
   track_album?: string;
-  played_at: string;
-  user_name?: string;
+  track_duration_ms?: number;
+  track_album_art?: string;
 }
 
 export interface HistoryResponse {

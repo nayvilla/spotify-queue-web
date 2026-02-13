@@ -1,21 +1,19 @@
 export interface QueueItem {
   id: string;
-  room_id: string;
-  user_id: string;
   track_id: string;
   track_name: string;
+  added_by_user_id: string;
+  position: number;
+  status: 'pending' | 'playing' | 'played';
+  created_at: string;
+  vote_score: number;
+  upvotes?: number;
+  downvotes?: number;
   track_artists?: string;
   track_album?: string;
   track_duration_ms?: number;
   track_album_art?: string;
-  position: number;
-  added_at: string;
-  played: boolean;
-  played_at?: string;
-  upvotes: number;
-  downvotes: number;
-  score: number;
-  user_name?: string;
+  added_by_name?: string;
 }
 
 export interface AddToQueueRequest {

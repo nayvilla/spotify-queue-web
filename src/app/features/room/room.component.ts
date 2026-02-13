@@ -37,6 +37,12 @@ import { RoomService } from '../../core/services/room.service';
           {{ session?.userName }} ({{ isOwner ? 'Owner' : 'Guest' }})
         </span>
 
+        <!-- Bitminds Branding -->
+        <div class="bitminds-branding">
+          <img src="/assets/images/icono_bitminds.png" alt="Bitminds" class="bitminds-logo" />
+          <span class="bitminds-text">BITMINDS</span>
+        </div>
+
         <button mat-icon-button (click)="leaveRoom()">
           <mat-icon>exit_to_app</mat-icon>
         </button>
@@ -105,6 +111,35 @@ import { RoomService } from '../../core/services/room.service';
       align-items: center;
       gap: 0.5rem;
       margin-right: 1rem;
+    }
+
+    .bitminds-branding {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-left: 1rem;
+      padding: 0.25rem 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+    }
+
+    .bitminds-branding:hover {
+      opacity: 1;
+    }
+
+    .bitminds-logo {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+    }
+
+    .bitminds-text {
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
     }
 
     .room-content {

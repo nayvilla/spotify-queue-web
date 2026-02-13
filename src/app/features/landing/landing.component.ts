@@ -69,6 +69,12 @@ import { MatIconModule } from '@angular/material/icon';
             </div>
           </div>
         </div>
+
+        <!-- Bitminds Footer -->
+        <div class="bitminds-footer">
+          <img src="/assets/images/icono_bitminds.png" alt="Bitminds" class="bitminds-logo" />
+          <span class="bitminds-text">BITMINDS</span>
+        </div>
       </div>
     </div>
   `,
@@ -189,6 +195,34 @@ import { MatIconModule } from '@angular/material/icon';
 
     .feature-item mat-icon {
       color: #1db954;
+    }
+
+    .bitminds-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 3rem;
+      padding: 1rem;
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+    }
+
+    .bitminds-footer:hover {
+      opacity: 1;
+    }
+
+    .bitminds-logo {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .bitminds-text {
+      color: white;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 1px;
     }
 
     @media (max-width: 768px) {

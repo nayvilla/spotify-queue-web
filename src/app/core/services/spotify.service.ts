@@ -7,7 +7,8 @@ import {
   SpotifySearchResponse,
   SpotifyAuthStatus,
   SpotifyDisconnectRequest,
-  SpotifyDisconnectResponse
+  SpotifyDisconnectResponse,
+  SpotifySearchTrack
 } from '../models/spotify-track.model';
 
 @Injectable({

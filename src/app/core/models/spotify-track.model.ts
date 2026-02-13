@@ -19,8 +19,8 @@ export interface SpotifyImage {
 export interface SpotifyTrack {
   id: string;
   name: string;
-  artists: SpotifyArtist[];
-  album: SpotifyAlbum;
+  artists: SpotifyArtist[] | string;  // String para respuesta de búsqueda, array para detalle
+  album: SpotifyAlbum | string;  // String para respuesta de búsqueda, objeto para detalle
   albumArt?: string;
   duration_ms: number;
   uri: string;
@@ -28,8 +28,19 @@ export interface SpotifyTrack {
   preview_url?: string;
 }
 
+// Respuesta simplificada de búsqueda
+export interface SpotifySearchTrack {
+  id: string;
+  name: string;
+  artists: string;
+  album: string;
+  albumArt: string;
+  duration_ms: number;
+  uri: string;
+}
+
 export interface SpotifySearchResponse {
-  tracks: SpotifyTrack[];
+  tracks: SpotifySearchTrack[];
   total: number;
 }
 
@@ -37,6 +48,8 @@ export interface SpotifyAuthStatus {
   connected: boolean;
   isExpired?: boolean;
   expiresAt?: string;
+  scope?: string;
+  updatedAt?: string;
 }
 
 export interface SpotifyDisconnectRequest {

@@ -94,6 +94,12 @@ import { AuthService } from '../../core/services/auth.service';
           </form>
         </mat-card-content>
       </mat-card>
+
+      <!-- Bitminds Footer -->
+      <div class="bitminds-footer">
+        <img src="/assets/images/icono_bitminds.png" alt="Bitminds" class="bitminds-logo" />
+        <span class="bitminds-text">BITMINDS</span>
+      </div>
     </div>
   `,
   styles: [`
@@ -109,6 +115,8 @@ import { AuthService } from '../../core/services/auth.service';
     .join-room-card {
       max-width: 500px;
       width: 100%;
+      background-color: #ffffff;
+      color: #191414;
     }
 
     mat-card-header {
@@ -120,11 +128,17 @@ import { AuthService } from '../../core/services/auth.service';
 
     .back-button {
       margin-right: 0.5rem;
+      color: #191414;
     }
 
     mat-card-title {
       font-size: 1.5rem;
       margin: 0;
+      color: #191414;
+    }
+
+    mat-card-content {
+      color: #191414;
     }
 
     .full-width {
@@ -139,6 +153,7 @@ import { AuthService } from '../../core/services/auth.service';
       background: #f5f5f5;
       border-radius: 8px;
       margin-bottom: 1.5rem;
+      color: #191414;
     }
 
     .info-box mat-icon {
@@ -147,11 +162,17 @@ import { AuthService } from '../../core/services/auth.service';
 
     .info-box p {
       margin: 0 0 0.5rem 0;
+      color: #191414;
     }
 
     .info-box ul {
       margin: 0;
       padding-left: 1.5rem;
+      color: #191414;
+    }
+
+    .info-box li {
+      color: #191414;
     }
 
     .submit-button {
@@ -164,6 +185,35 @@ import { AuthService } from '../../core/services/auth.service';
     .button-spinner {
       display: inline-block;
       margin: 0 auto;
+    }
+
+    .bitminds-footer {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.5;
+      transition: opacity 0.3s ease;
+    }
+
+    .bitminds-footer:hover {
+      opacity: 0.9;
+    }
+
+    .bitminds-logo {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+    }
+
+    .bitminds-text {
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 1px;
     }
 
     @media (max-width: 768px) {
