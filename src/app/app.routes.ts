@@ -20,6 +20,10 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
   {
+    path: 'spotify-callback',
+    loadComponent: () => import('./features/spotify-callback/spotify-callback.component').then(m => m.SpotifyCallbackComponent)
+  },
+  {
     path: '**',
     redirectTo: ''
   }

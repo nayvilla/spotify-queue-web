@@ -1,5 +1,5 @@
 export const environment = {
-  production: true,
-  apiUrl: 'http://localhost:8787',
+  production: false,
+  apiUrl: 'https://spotify-queue-api.naythanvillafuerte1n.workers.dev',
   pollingInterval: 4000
 };

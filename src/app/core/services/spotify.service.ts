@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from './api.service';
 import { HttpParams } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 import {
   SpotifyTrack,
   SpotifySearchResponse,
@@ -44,7 +45,7 @@ export class SpotifyService {
    * Redirige a Spotify para autorización
    */
   initiateSpotifyAuth(roomId: string, userId: string): string {
-    return `http://localhost:8787/auth/spotify/login?roomId=${roomId}&userId=${userId}`;
+    return `${environment.apiUrl}/auth/spotify/login?roomId=${roomId}&userId=${userId}`;
   }
 
   /**
