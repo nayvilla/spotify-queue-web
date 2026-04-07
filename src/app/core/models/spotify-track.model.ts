@@ -60,3 +60,9 @@ export interface SpotifyDisconnectResponse {
   success: boolean;
   message: string;
 }
+
+export interface SpotifyRefreshResponse {
+  success: boolean;
+  message: string;
+  status: SpotifyAuthStatus;
+}

@@ -9,7 +9,8 @@ import {
   SpotifyAuthStatus,
   SpotifyDisconnectRequest,
   SpotifyDisconnectResponse,
-  SpotifySearchTrack
+  SpotifySearchTrack,
+  SpotifyRefreshResponse
 } from '../models/spotify-track.model';
 
 @Injectable({
@@ -65,6 +66,17 @@ export class SpotifyService {
     return this.api.post<SpotifyDisconnectResponse>(
       `/rooms/${roomId}/spotify/disconnect`,
       body
+    );
+  }
+
+  /**
+   * Refrescar token de Spotify automáticamente (OWNER ONLY)
+   * POST /rooms/:roomId/spotify/refresh
+   */
+  refreshSpotifyToken(roomId: string, userId: string): Observable<SpotifyRefreshResponse> {
+    return this.api.post<SpotifyRefreshResponse>(
+      `/rooms/${roomId}/spotify/refresh`,
+      { userId }
     );
   }
 }

@@ -2,7 +2,8 @@ export interface QueueItem {
   id: string;
   track_id: string;
   track_name: string;
-  added_by_user_id: string;
+  added_by_user_id?: string | null;
+  added_by_user_name?: string;
   position: number;
   status: 'pending' | 'playing' | 'played';
   created_at: string;
@@ -13,7 +14,7 @@ export interface QueueItem {
   track_album?: string;
   track_duration_ms?: number;
   track_album_art?: string;
-  added_by_name?: string;
+  source?: 'user' | 'recommendation';
 }
 
 export interface AddToQueueRequest {

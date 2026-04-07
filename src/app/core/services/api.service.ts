@@ -77,6 +77,16 @@ export class ApiService {
   private handleError(error: HttpErrorResponse): Observable<never> {
     let errorMessage = 'Un error desconocido ha ocurrido';
 
+    // Log raw backend response first
+    console.error('📡 RAW HTTP ERROR RESPONSE:', {
+      status: error.status,
+      statusText: error.statusText,
+      errorType: typeof error.error,
+      errorValue: error.error,
+      errorString: typeof error.error === 'string' ? error.error : JSON.stringify(error.error),
+      fullError: error
+    });
+
     if (error.error instanceof ErrorEvent) {
       // Error del lado del cliente
       errorMessage = `Error: ${error.error.message}`;
@@ -86,6 +96,8 @@ export class ApiService {
         errorMessage = error.error.message;
       } else if (error.error?.error) {
         errorMessage = error.error.error;
+      } else if (typeof error.error === 'string') {
+        errorMessage = error.error;
       } else {
         errorMessage = `Error ${error.status}: ${error.statusText || 'Error del servidor'}`;
       }
@@ -93,7 +105,7 @@ export class ApiService {
       // Mensajes personalizados según el código de estado
       switch (error.status) {
         case 400:
-          errorMessage = error.error?.message || 'Solicitud incorrecta';
+          errorMessage = error.error?.message || error.error || 'Solicitud incorrecta';
           break;
         case 401:
           errorMessage = 'No autorizado';

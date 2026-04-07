@@ -89,7 +89,12 @@ import { AuthService } from '../../core/services/auth.service';
             <mat-icon class="success-icon">check_circle</mat-icon>
             <h2>¡Sala creada exitosamente!</h2>
             <p>Comparte este código con tus amigos:</p>
-            <div class="room-code">{{ roomCode }}</div>
+            <div class="room-code-container">
+              <div class="room-code">{{ roomCode }}</div>
+              <button mat-icon-button class="copy-button" (click)="copyToClipboard()" [title]="copyButtonText">
+                <mat-icon>{{ copyButtonIcon }}</mat-icon>
+              </button>
+            </div>
             <button mat-raised-button color="primary" (click)="enterRoom()">
               Entrar a la Sala
             </button>
@@ -228,15 +233,39 @@ import { AuthService } from '../../core/services/auth.service';
       margin-bottom: 1rem;
     }
 
+    .room-code-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+    }
+
     .room-code {
-      font-size: 2rem;
+      flex: 1;
+      font-size: 1.5rem;
       font-weight: 700;
       color: #1db954;
       background: #f5f5f5;
-      padding: 1rem 2rem;
+      padding: 1rem;
       border-radius: 8px;
-      margin: 1.5rem 0;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.1em;
+      word-break: break-all;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      max-height: 120px;
+      overflow-y: auto;
+      text-align: center;
+    }
+
+    .copy-button {
+      color: #1db954;
+      flex-shrink: 0;
+      align-self: flex-start;
+      margin-top: 0.5rem;
+    }
+
+    .copy-button:hover {
+      background-color: rgba(29, 185, 84, 0.1);
     }
 
     .bitminds-footer {
@@ -273,8 +302,19 @@ import { AuthService } from '../../core/services/auth.service';
         padding: 1rem;
       }
 
+      .room-code-container {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
       .room-code {
-        font-size: 1.5rem;
+        font-size: 1.2rem;
+        width: 100%;
+      }
+
+      .copy-button {
+        align-self: center;
+        width: 100%;
       }
     }
   `]
@@ -283,6 +323,8 @@ export class CreateRoomComponent {
   createRoomForm: FormGroup;
   isLoading = false;
   roomCode: string | null = null;
+  copyButtonIcon = 'content_copy';
+  copyButtonText = 'Copiar código';
 
   constructor(
     private fb: FormBuilder,
@@ -331,5 +373,26 @@ export class CreateRoomComponent {
 
   goBack(): void {
     this.router.navigate(['/']);
+  }
+
+  copyToClipboard(): void {
+    if (!this.roomCode) return;
+
+    navigator.clipboard.writeText(this.roomCode).then(() => {
+      // Cambiar ícono a check_circle temporal
+      this.copyButtonIcon = 'check_circle';
+      this.copyButtonText = '¡Copiado!';
+
+      // Restaurar ícono original después de 2 segundos
+      setTimeout(() => {
+        this.copyButtonIcon = 'content_copy';
+        this.copyButtonText = 'Copiar código';
+      }, 2000);
+    }).catch(() => {
+      this.snackBar.open('Error al copiar el código', 'Cerrar', {
+        duration: 3000,
+        panelClass: ['error-snackbar']
+      });
+    });
   }
 }

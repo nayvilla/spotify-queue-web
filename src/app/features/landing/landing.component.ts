@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
+import { AuthService, UserSession } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-landing',
@@ -25,6 +26,22 @@ import { MatIconModule } from '@angular/material/icon';
         </div>
 
         <div class="actions">
+          <!-- Rejoin card (si hay sesión activa) -->
+          <mat-card class="action-card rejoin-card" *ngIf="activeSession">
+            <mat-card-content>
+              <mat-icon class="card-icon">login</mat-icon>
+              <h2>Volver a la Sala</h2>
+              <p>¡Bienvenido de vuelta! Estabas en la sala <strong>{{ activeSession.roomId }}</strong></p>
+              <p class="session-info">Rol: <span class="role-badge" [class.owner]="activeSession.role === 'owner'">{{ activeSession.role === 'owner' ? 'Propietario' : 'Invitado' }}</span></p>
+              <button mat-raised-button color="primary" (click)="rejoinRoom()" class="action-btn">
+                Volver a la Sala
+              </button>
+              <button mat-stroked-button (click)="clearSession()" class="clear-btn">
+                Salir de Sesión
+              </button>
+            </mat-card-content>
+          </mat-card>
+
           <mat-card class="action-card">
             <mat-card-content>
               <mat-icon class="card-icon">add_circle</mat-icon>
@@ -135,6 +152,63 @@ import { MatIconModule } from '@angular/material/icon';
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
     }
 
+    .action-card.rejoin-card {
+      grid-column: 1 / -1;
+      background: rgba(255, 255, 255, 0.98);
+      border: 2px solid #1db954;
+      box-shadow: 0 0 20px rgba(29, 185, 84, 0.3);
+    }
+
+    .action-card.rejoin-card:hover {
+      border-color: #1db954;
+      box-shadow: 0 0 30px rgba(29, 185, 84, 0.5);
+    }
+
+    .action-card.rejoin-card h2 {
+      color: #1db954;
+    }
+
+    .action-card.rejoin-card .card-icon {
+      color: #1db954;
+    }
+
+    .session-info {
+      font-size: 0.9rem;
+      color: #666;
+      margin: 0.5rem 0;
+    }
+
+    .role-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      background: rgba(100, 100, 100, 0.2);
+      color: #333;
+    }
+
+    .role-badge.owner {
+      background: rgba(29, 185, 84, 0.2);
+      color: #1db954;
+    }
+
+    .clear-btn {
+      margin-top: 0.5rem;
+      width: 100%;
+      color: #999 !important;
+    }
+
+    .action-card.rejoin-card .action-btn {
+      background: linear-gradient(135deg, #191414 0%, #1db954 100%) !important;
+      color: white !important;
+      font-weight: 600;
+    }
+
+    .action-card.rejoin-card .action-btn:hover {
+      opacity: 0.9;
+    }
+
     .action-card mat-card-content {
       padding: 2rem;
     }
@@ -240,6 +314,33 @@ import { MatIconModule } from '@angular/material/icon';
     }
   `]
 })
-export class LandingComponent {
-  constructor(private router: Router) {}
+export class LandingComponent implements OnInit {
+  activeSession: UserSession | null = null;
+
+  constructor(
+    private router: Router,
+    private authService: AuthService
+  ) {}
+
+  ngOnInit(): void {
+    // Obtener la sesión activa si existe
+    this.activeSession = this.authService.getSession();
+  }
+
+  /**
+   * Rejoin a una sala existente sin necesidad de ingresar el código
+   */
+  rejoinRoom(): void {
+    if (this.activeSession) {
+      this.router.navigate(['/room']);
+    }
+  }
+
+  /**
+   * Limpiar la sesión actual
+   */
+  clearSession(): void {
+    this.authService.clearSession();
+    this.activeSession = null;
+  }
 }

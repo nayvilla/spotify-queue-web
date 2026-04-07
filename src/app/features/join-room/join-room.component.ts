@@ -248,23 +248,52 @@ export class JoinRoomComponent {
 
     this.roomService.joinRoom(roomId, userName).subscribe({
       next: (response) => {
-        this.isLoading = false;
+        // Obtener información de la sala para verificar si el usuario es el dueño
+        this.roomService.getRoomInfo(roomId).subscribe({
+          next: (roomInfo) => {
+            this.isLoading = false;
 
-        // Guardar sesión
-        this.authService.setSession({
-          roomId: roomId,
-          userId: response.userId,
-          userName: userName,
-          role: 'guest'
+            // Determinar el rol: si el userId coincide con owner_id, es dueño
+            const role = roomInfo.room.owner_id === response.userId ? 'owner' : 'guest';
+
+            // Guardar sesión con el rol correcto
+            this.authService.setSession({
+              roomId: roomId,
+              userId: response.userId,
+              userName: userName,
+              role: role
+            });
+
+            // Mensaje personalizado según el rol
+            const roleMessage = role === 'owner' ? '¡Bienvenido de vuelta!' : '¡Te has unido a la sala exitosamente!';
+            this.snackBar.open(roleMessage, 'Cerrar', {
+              duration: 3000,
+              panelClass: ['success-snackbar']
+            });
+
+            // Redirigir a la sala
+            this.router.navigate(['/room']);
+          },
+          error: (error) => {
+            this.isLoading = false;
+            console.error('Error al obtener información de la sala:', error);
+
+            // En caso de error, establecer como guest para evitar bloqueos
+            this.authService.setSession({
+              roomId: roomId,
+              userId: response.userId,
+              userName: userName,
+              role: 'guest'
+            });
+
+            this.snackBar.open('Te has unido como invitado', 'Cerrar', {
+              duration: 3000,
+              panelClass: ['info-snackbar']
+            });
+
+            this.router.navigate(['/room']);
+          }
         });
-
-        // Redirigir a la sala
-        this.snackBar.open('¡Te has unido a la sala exitosamente!', 'Cerrar', {
-          duration: 3000,
-          panelClass: ['success-snackbar']
-        });
-
-        this.router.navigate(['/room']);
       },
       error: (error) => {
         this.isLoading = false;
